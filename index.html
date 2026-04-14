@@ -11,8 +11,8 @@
         /* NAV */
         nav { background: linear-gradient(135deg, #2e7d32, #43a047); padding: 0 24px; display: flex; align-items: center; height: 56px; box-shadow: 0 2px 8px rgba(0,0,0,.15); position: sticky; top: 0; z-index: 100; }
         nav .logo { font-size: 22px; font-weight: 800; color: #fff; letter-spacing: 2px; margin-right: 32px; }
-        nav .nav-links { display: flex; gap: 4px; }
-        nav .nav-links button { background: transparent; border: none; color: rgba(255,255,255,.8); padding: 8px 18px; font-size: 14px; cursor: pointer; border-radius: 6px; transition: all .2s; display: flex; align-items: center; gap: 6px; }
+        nav .nav-links { display: flex; gap: 4px; flex-wrap: wrap; }
+        nav .nav-links button { background: transparent; border: none; color: rgba(255,255,255,.8); padding: 8px 14px; font-size: 13px; cursor: pointer; border-radius: 6px; transition: all .2s; display: flex; align-items: center; gap: 6px; }
         nav .nav-links button:hover, nav .nav-links button.active { background: rgba(255,255,255,.2); color: #fff; }
         nav .nav-links button.active { font-weight: 600; }
         nav .user-info { margin-left: auto; display: flex; align-items: center; gap: 10px; }
@@ -147,6 +147,27 @@
         .saldo-card.total .amount { color: #1565c0; }
         .saldo-card.tickets .amount { color: #6a1b9a; }
 
+        /* CONFIG */
+        .config-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+        @media (max-width: 900px) { .config-grid { grid-template-columns: 1fr; } }
+        .config-section { background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+        .config-section .section-title { font-size: 15px; font-weight: 700; margin-bottom: 14px; padding-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+        .config-section .section-title.usuarios { color: #1565c0; border-bottom: 2px solid #e3f2fd; }
+        .config-section .section-title.entradas { color: #2e7d32; border-bottom: 2px solid #e8f5e9; }
+        .config-section .section-title.salidas { color: #e65100; border-bottom: 2px solid #fbe9e7; }
+        .config-add { display: flex; gap: 8px; margin-bottom: 12px; }
+        .config-add input { flex: 1; padding: 8px 12px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 13px; }
+        .config-add input:focus { outline: none; border-color: #43a047; }
+        .config-add button { padding: 8px 14px; border: none; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; color: #fff; transition: all .2s; }
+        .config-add button:hover { filter: brightness(1.1); }
+        .config-list { list-style: none; }
+        .config-list li { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-bottom: 1px solid #f0f0f0; font-size: 13px; transition: background .15s; }
+        .config-list li:hover { background: #f5f5f5; }
+        .config-list li .item-name { font-weight: 500; }
+        .config-list li .item-del { background: none; border: none; color: #c62828; cursor: pointer; font-size: 16px; padding: 2px 8px; border-radius: 4px; }
+        .config-list li .item-del:hover { background: #ffebee; }
+        .config-count { font-size: 11px; color: #999; margin-top: 8px; text-align: right; }
+
         /* FOOTER */
         footer { text-align: center; padding: 14px; color: #999; font-size: 12px; background: #fff; border-top: 1px solid #e0e0e0; margin-top: auto; }
 
@@ -159,12 +180,12 @@
         .modal .close-modal:hover { color: #333; }
 
         /* Print ticket preview */
-        .ticket-preview { font-family: 'Arial Black', 'Arial', sans-serif; max-width: 300px; margin: 0 auto; padding: 20px; border: 2px dashed #999; background: #fafafa; }
+        .ticket-preview { font-family: 'Impact', 'Arial Black', 'Arial', sans-serif; max-width: 300px; margin: 0 auto; padding: 20px; border: 2px dashed #999; background: #fafafa; }
         .ticket-preview .t-header { text-align: center; margin-bottom: 12px; }
-        .ticket-preview .t-row { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin: 3px 0; }
-        .ticket-preview .t-divider { border-top: 2px dashed #333; margin: 8px 0; }
-        .ticket-preview .t-total { font-weight: 900; font-size: 16px; }
-        .ticket-preview .t-desc { font-size: 12px; margin: 6px 0; font-weight: 700; }
+        .ticket-preview .t-row { display: flex; justify-content: space-between; font-size: 14px; font-weight: 900; margin: 4px 0; }
+        .ticket-preview .t-divider { border-top: 3px dashed #000; margin: 8px 0; }
+        .ticket-preview .t-total { font-weight: 900; font-size: 18px; }
+        .ticket-preview .t-desc { font-size: 12px; margin: 4px 0; font-weight: 700; padding-left: 4px; }
 
         /* Toast */
         .toast { position: fixed; bottom: 24px; right: 24px; background: #333; color: #fff; padding: 14px 24px; border-radius: 10px; font-size: 14px; z-index: 300; transform: translateY(100px); opacity: 0; transition: all .3s; }
@@ -179,7 +200,7 @@
         @media print {
             body * { visibility: hidden; }
             #printArea, #printArea * { visibility: visible; }
-            #printArea { position: absolute; left: 0; top: 0; width: 80mm; font-family: 'Arial Black', 'Arial', sans-serif; font-size: 13px; font-weight: 700; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            #printArea { position: absolute; left: 0; top: 0; width: 80mm; font-family: 'Impact', 'Arial Black', sans-serif; font-size: 14px; font-weight: 900; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
         }
     </style>
 </head>
@@ -189,10 +210,11 @@
 <nav>
     <div class="logo">DVELOP</div>
     <div class="nav-links">
-        <button class="active" onclick="showPage('crear')" id="nav-crear">&#127968; Crear Ticket</button>
+        <button class="active" onclick="showPage('crear')" id="nav-crear">&#127968; Crear</button>
         <button onclick="showPage('detalle')" id="nav-detalle">&#128203; Detalle</button>
-        <button onclick="showPage('validar')" id="nav-validar">&#128270; Validar Ticket</button>
+        <button onclick="showPage('validar')" id="nav-validar">&#128270; Validar</button>
         <button onclick="showPage('saldo')" id="nav-saldo">&#128176; Saldo</button>
+        <button onclick="showPage('config')" id="nav-config">&#9881; Config</button>
     </div>
     <div class="user-info">
         <div id="syncStatus" style="margin-right:8px;"><span style="color:#999;font-size:12px;">&#9898; Conectando...</span></div>
@@ -204,48 +226,26 @@
 <div class="page active" id="page-crear">
     <h1 class="page-title">Crear Ticket</h1>
     <div class="crear-grid">
-        <!-- Usuarios -->
         <div class="card">
             <div class="card-title">&#128100; Usuarios</div>
             <div class="user-buttons" id="userButtons"></div>
         </div>
-
-        <!-- Entradas -->
         <div class="card">
             <div class="card-title" style="color:#2e7d32;">&#8599; Entradas</div>
             <div class="mov-buttons" id="entradaButtons"></div>
         </div>
-
-        <!-- Salidas -->
         <div class="card">
             <div class="card-title" style="color:#e65100;">&#8600; Salidas</div>
             <div class="mov-buttons" id="salidaButtons"></div>
         </div>
-
-        <!-- Formulario Ticket -->
         <div class="card" style="grid-row: span 2;">
             <div class="card-title">&#127915; Ticket</div>
             <div class="ticket-form">
-                <div class="form-row">
-                    <label>Fecha</label>
-                    <div class="value-display" id="ticketFecha"></div>
-                </div>
-                <div class="form-row">
-                    <label>Usuario</label>
-                    <div class="value-display" id="ticketUsuario">N/A</div>
-                </div>
-                <div class="form-row">
-                    <label>Movimiento</label>
-                    <div class="value-display" id="ticketMovimiento">N/A</div>
-                </div>
-                <div class="form-row">
-                    <label>Descripcion</label>
-                    <input type="text" id="ticketDescripcion" placeholder="Descripcion del movimiento...">
-                </div>
-                <div class="form-row">
-                    <label>Monto</label>
-                    <input type="number" id="ticketMonto" placeholder="0.00" min="0" step="0.01">
-                </div>
+                <div class="form-row"><label>Fecha</label><div class="value-display" id="ticketFecha"></div></div>
+                <div class="form-row"><label>Usuario</label><div class="value-display" id="ticketUsuario">N/A</div></div>
+                <div class="form-row"><label>Movimiento</label><div class="value-display" id="ticketMovimiento">N/A</div></div>
+                <div class="form-row"><label>Descripcion</label><input type="text" id="ticketDescripcion" placeholder="Descripcion del movimiento..."></div>
+                <div class="form-row"><label>Monto</label><input type="number" id="ticketMonto" placeholder="0.00" min="0" step="0.01"></div>
                 <button class="btn-primary" onclick="agregarMovimiento()" id="btnAgregar">&#10010; Agregar Movimiento</button>
                 <div class="ticket-actions">
                     <button class="btn-warning" onclick="imprimirTicket()" id="btnImprimir" disabled>&#128424; Imprimir Ticket</button>
@@ -253,8 +253,6 @@
                 </div>
             </div>
         </div>
-
-        <!-- Lista de movimientos -->
         <div class="card" style="grid-column: span 3;">
             <div class="card-title">&#128203; Movimientos del Ticket Actual</div>
             <div class="mov-list" id="movList">
@@ -289,12 +287,7 @@
                 <thead>
                     <tr>
                         <th style="width:60px;">Acciones</th>
-                        <th>Ticket</th>
-                        <th>Fecha</th>
-                        <th>Hora</th>
-                        <th>Usuario</th>
-                        <th>Tipo</th>
-                        <th>Descripcion</th>
+                        <th>Ticket</th><th>Fecha</th><th>Hora</th><th>Usuario</th><th>Tipo</th><th>Descripcion</th>
                         <th style="text-align:right;">Monto</th>
                         <th style="text-align:center;">Validado</th>
                     </tr>
@@ -330,10 +323,7 @@
                 <thead>
                     <tr>
                         <th style="width:40px;"><input type="checkbox" id="selectAllValidar" onchange="toggleSelectAll(this)"></th>
-                        <th>Ticket</th>
-                        <th>Fecha</th>
-                        <th>Usuario</th>
-                        <th>Movimientos</th>
+                        <th>Ticket</th><th>Fecha</th><th>Usuario</th><th>Movimientos</th>
                         <th style="text-align:right;">Total</th>
                         <th style="text-align:center;">Estado</th>
                     </tr>
@@ -351,17 +341,43 @@
     <div class="card saldo-user-table">
         <div class="card-title">&#128100; Saldo por Usuario</div>
         <table>
-            <thead>
-                <tr>
-                    <th>Usuario</th>
-                    <th style="text-align:right;">Entradas</th>
-                    <th style="text-align:right;">Salidas</th>
-                    <th style="text-align:right;">Balance</th>
-                    <th style="text-align:center;">Tickets</th>
-                </tr>
-            </thead>
+            <thead><tr><th>Usuario</th><th style="text-align:right;">Entradas</th><th style="text-align:right;">Salidas</th><th style="text-align:right;">Balance</th><th style="text-align:center;">Tickets</th></tr></thead>
             <tbody id="saldoUserBody"></tbody>
         </table>
+    </div>
+</div>
+
+<!-- ============ CONFIGURACION ============ -->
+<div class="page" id="page-config">
+    <h1 class="page-title">&#9881; Configuracion</h1>
+    <div class="config-grid">
+        <div class="config-section">
+            <div class="section-title usuarios">&#128100; Usuarios</div>
+            <div class="config-add">
+                <input type="text" id="newUsuario" placeholder="Nombre del usuario...">
+                <button style="background:#1565c0;" onclick="addConfigItem('usuario')">&#10010;</button>
+            </div>
+            <ul class="config-list" id="configUsuarios"></ul>
+            <div class="config-count" id="countUsuarios"></div>
+        </div>
+        <div class="config-section">
+            <div class="section-title entradas">&#8599; Conceptos de Entrada</div>
+            <div class="config-add">
+                <input type="text" id="newEntrada" placeholder="Concepto de entrada...">
+                <button style="background:#2e7d32;" onclick="addConfigItem('entrada')">&#10010;</button>
+            </div>
+            <ul class="config-list" id="configEntradas"></ul>
+            <div class="config-count" id="countEntradas"></div>
+        </div>
+        <div class="config-section">
+            <div class="section-title salidas">&#8600; Conceptos de Salida</div>
+            <div class="config-add">
+                <input type="text" id="newSalida" placeholder="Concepto de salida...">
+                <button style="background:#e65100;" onclick="addConfigItem('salida')">&#10010;</button>
+            </div>
+            <ul class="config-list" id="configSalidas"></ul>
+            <div class="config-count" id="countSalidas"></div>
+        </div>
     </div>
 </div>
 
@@ -545,23 +561,82 @@ function updateSyncStatus(state) {
     const el = document.getElementById('syncStatus');
     if (!el) return;
     const icons = { ok: '&#9989;', syncing: '&#9889;', error: '&#10060;', offline: '&#9898;' };
-    const labels = { ok: 'Sincronizado', syncing: 'Sincronizando...', error: 'Sin conexión', offline: 'Local' };
+    const labels = { ok: 'Sincronizado', syncing: 'Sincronizando...', error: 'Sin conexion', offline: 'Local' };
     const colors = { ok: '#2e7d32', syncing: '#f57f17', error: '#c62828', offline: '#999' };
     el.innerHTML = `<span style="color:${colors[state]};font-size:12px;font-weight:600;">${icons[state]} ${labels[state]}</span>`;
 }
 
+// ========== CONFIG CLOUD SYNC ==========
+async function loadConfigFromCloud() {
+    try {
+        const res = await apiCall('read', { sheet: 'Configuracion', limit: '500' });
+        if (res.success && res.count > 0) {
+            const u = [], e = [], s = [];
+            res.data.forEach(r => {
+                if (r.tipo === 'usuario') u.push(r.nombre);
+                else if (r.tipo === 'entrada') e.push(r.nombre);
+                else if (r.tipo === 'salida') s.push(r.nombre);
+            });
+            if (u.length > 0) USUARIOS = u;
+            if (e.length > 0) ENTRADAS = e;
+            if (s.length > 0) SALIDAS = s;
+            saveConfigLocal();
+            return true;
+        }
+        return false;
+    } catch (e) {
+        console.error('Load config cloud error:', e);
+        return false;
+    }
+}
+
+async function seedConfigToCloud() {
+    try {
+        const records = [];
+        USUARIOS.forEach(n => records.push({ tipo: 'usuario', nombre: n }));
+        ENTRADAS.forEach(n => records.push({ tipo: 'entrada', nombre: n }));
+        SALIDAS.forEach(n => records.push({ tipo: 'salida', nombre: n }));
+        await apiCall('bulk_create', { sheet: 'Configuracion' }, 'POST', { records });
+    } catch (e) {
+        console.error('Seed config error:', e);
+    }
+}
+
+async function addConfigToCloud(tipo, nombre) {
+    try {
+        await apiCall('create', { sheet: 'Configuracion' }, 'POST', { tipo, nombre });
+    } catch (e) {
+        console.error('Add config cloud error:', e);
+    }
+}
+
+async function deleteConfigFromCloud(tipo, nombre) {
+    try {
+        const res = await apiCall('read', { sheet: 'Configuracion', filter_tipo: tipo, filter_nombre: nombre });
+        if (res.success && res.count > 0) {
+            await apiCall('delete', { sheet: 'Configuracion', id: res.data[0].id });
+        }
+    } catch (e) {
+        console.error('Delete config cloud error:', e);
+    }
+}
+
 // ========== DATA ==========
-const USUARIOS = ['Sandy', 'Ivan', 'Victor', 'Nancy', 'Angel'];
-const ENTRADAS = [
+const DEFAULTS_USUARIOS = ['Sandy', 'Ivan', 'Victor', 'Nancy', 'Angel'];
+const DEFAULTS_ENTRADAS = [
     'Ingreso a Caja', 'Pago Recibido', 'Cambio de una Compra',
     'Retiro Bancario', 'Flete', 'Ajuste de Precio Ingreso',
     'Proveedor', 'Devolucion a Proveedor', 'Cambio de un Gasto'
 ];
-const SALIDAS = [
+const DEFAULTS_SALIDAS = [
     'Compra', 'Gasto', 'Pago Realizado', 'Retiro Caja',
     'Deposito Bancario', 'Prestamo', 'Devolucion de Cliente',
     'Ajuste Precio Egreso', 'Cliente'
 ];
+
+let USUARIOS = JSON.parse(localStorage.getItem('cfg_usuarios') || 'null') || [...DEFAULTS_USUARIOS];
+let ENTRADAS = JSON.parse(localStorage.getItem('cfg_entradas') || 'null') || [...DEFAULTS_ENTRADAS];
+let SALIDAS = JSON.parse(localStorage.getItem('cfg_salidas') || 'null') || [...DEFAULTS_SALIDAS];
 
 let tickets = JSON.parse(localStorage.getItem('tickets') || '[]');
 let nextTicketNum = parseInt(localStorage.getItem('nextTicketNum') || '1');
@@ -570,10 +645,15 @@ let selectedUser = null;
 let selectedMov = null;
 let selectedMovType = null;
 
-// Detalle pagination
 let detallePage = 1;
 const detallePerPage = 15;
 let detalleFiltered = [];
+
+function saveConfigLocal() {
+    localStorage.setItem('cfg_usuarios', JSON.stringify(USUARIOS));
+    localStorage.setItem('cfg_entradas', JSON.stringify(ENTRADAS));
+    localStorage.setItem('cfg_salidas', JSON.stringify(SALIDAS));
+}
 
 // ========== INIT ==========
 async function init() {
@@ -582,15 +662,20 @@ async function init() {
     updateFecha();
     setInterval(updateFecha, 60000);
     renderDetalle();
+    renderConfig();
+
+    const configLoaded = await loadConfigFromCloud();
+    if (!configLoaded) {
+        seedConfigToCloud();
+    }
+    renderUserButtons();
+    renderMovButtons();
+    renderConfig();
 
     const loaded = await loadFromCloud();
     if (loaded) {
         renderDetalle();
         showToast('Datos cargados desde la nube', 'success');
-    } else {
-        if (tickets.length > 0) {
-            showToast('Usando datos locales', '');
-        }
     }
 }
 
@@ -609,27 +694,86 @@ function showPage(page) {
     if (page === 'detalle') renderDetalle();
     if (page === 'validar') renderValidar();
     if (page === 'saldo') renderSaldo();
+    if (page === 'config') renderConfig();
 }
 
 // ========== RENDER BUTTONS ==========
 function renderUserButtons() {
     const c = document.getElementById('userButtons');
     c.innerHTML = USUARIOS.map(u =>
-        `<button class="user-btn ${selectedUser === u ? 'selected' : ''}" onclick="selectUser('${u}')">${u}</button>`
+        `<button class="user-btn ${selectedUser === u ? 'selected' : ''}" onclick="selectUser('${u.replace(/'/g, "\\'")}')">${u}</button>`
     ).join('');
 }
 
 function renderMovButtons() {
     const ce = document.getElementById('entradaButtons');
     ce.innerHTML = ENTRADAS.map(m =>
-        `<button class="mov-btn entrada ${selectedMov === m ? 'selected' : ''}" onclick="selectMov('${m}','entrada')">${m}</button>`
+        `<button class="mov-btn entrada ${selectedMov === m ? 'selected' : ''}" onclick="selectMov('${m.replace(/'/g, "\\'")}','entrada')">${m}</button>`
     ).join('');
 
     const cs = document.getElementById('salidaButtons');
     cs.innerHTML = SALIDAS.map(m =>
-        `<button class="mov-btn salida ${selectedMov === m ? 'selected' : ''}" onclick="selectMov('${m}','salida')">${m}</button>`
+        `<button class="mov-btn salida ${selectedMov === m ? 'selected' : ''}" onclick="selectMov('${m.replace(/'/g, "\\'")}','salida')">${m}</button>`
     ).join('');
 }
+
+// ========== CONFIG MODULE ==========
+function renderConfig() {
+    const renderList = (arr, containerId, countId, tipo) => {
+        const el = document.getElementById(containerId);
+        el.innerHTML = arr.map((name, i) =>
+            `<li><span class="item-name">${name}</span><button class="item-del" onclick="deleteConfigItem('${tipo}',${i})" title="Eliminar">&times;</button></li>`
+        ).join('');
+        document.getElementById(countId).textContent = arr.length + ' elemento' + (arr.length !== 1 ? 's' : '');
+    };
+    renderList(USUARIOS, 'configUsuarios', 'countUsuarios', 'usuario');
+    renderList(ENTRADAS, 'configEntradas', 'countEntradas', 'entrada');
+    renderList(SALIDAS, 'configSalidas', 'countSalidas', 'salida');
+}
+
+function addConfigItem(tipo) {
+    const inputMap = { usuario: 'newUsuario', entrada: 'newEntrada', salida: 'newSalida' };
+    const input = document.getElementById(inputMap[tipo]);
+    const name = input.value.trim();
+    if (!name) return showToast('Escribe un nombre', 'error');
+
+    const arr = tipo === 'usuario' ? USUARIOS : tipo === 'entrada' ? ENTRADAS : SALIDAS;
+    if (arr.some(x => x.toLowerCase() === name.toLowerCase())) return showToast('Ya existe', 'error');
+
+    arr.push(name);
+    input.value = '';
+    saveConfigLocal();
+    renderConfig();
+    renderUserButtons();
+    renderMovButtons();
+    addConfigToCloud(tipo, name);
+    showToast(`${name} agregado`, 'success');
+}
+
+function deleteConfigItem(tipo, index) {
+    const arr = tipo === 'usuario' ? USUARIOS : tipo === 'entrada' ? ENTRADAS : SALIDAS;
+    if (arr.length <= 1) return showToast('Debe haber al menos un elemento', 'error');
+    const name = arr[index];
+    if (!confirm(`¿Eliminar "${name}"?`)) return;
+
+    arr.splice(index, 1);
+    saveConfigLocal();
+    renderConfig();
+    renderUserButtons();
+    renderMovButtons();
+    deleteConfigFromCloud(tipo, name);
+    showToast(`${name} eliminado`, 'success');
+}
+
+// Enter keys for config inputs
+['newUsuario', 'newEntrada', 'newSalida'].forEach(id => {
+    document.getElementById(id).addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+            const tipo = id === 'newUsuario' ? 'usuario' : id === 'newEntrada' ? 'entrada' : 'salida';
+            addConfigItem(tipo);
+        }
+    });
+});
 
 // ========== SELECTIONS ==========
 function selectUser(u) {
@@ -665,7 +809,6 @@ function agregarMovimiento() {
         monto: monto
     });
 
-    // Reset form fields but keep user and allow more
     document.getElementById('ticketDescripcion').value = '';
     document.getElementById('ticketMonto').value = '';
     selectedMov = null;
@@ -685,22 +828,19 @@ function renderMovList() {
     }
 
     let total = currentMovimientos.reduce((s, m) => s + m.monto, 0);
-
     let html = `<div class="mov-list-header"><span>#</span><span>Tipo</span><span>Descripcion</span><span style="text-align:right">Monto</span><span></span></div>`;
 
     currentMovimientos.forEach((m, i) => {
         const cls = m.monto >= 0 ? 'positivo' : 'negativo';
-        const tipoCls = m.tipoCategoria;
         html += `<div class="mov-item">
             <span class="num">${i + 1}</span>
-            <span class="tipo ${tipoCls}">${m.tipo}</span>
+            <span class="tipo ${m.tipoCategoria}">${m.tipo}</span>
             <span>${m.descripcion}</span>
             <span class="monto ${cls}">${formatMoney(m.monto)}</span>
             <button class="del-btn" onclick="removeMovimiento(${i})" title="Eliminar">&times;</button>
         </div>`;
     });
 
-    const totalCls = total >= 0 ? '' : '';
     html += `<div class="mov-total"><span>Total (${currentMovimientos.length} movimiento${currentMovimientos.length > 1 ? 's' : ''})</span><span>${formatMoney(total)}</span></div>`;
     c.innerHTML = html;
 }
@@ -728,38 +868,35 @@ function imprimirTicket() {
         validado: false
     };
 
-    // Save
     tickets.push(ticket);
     nextTicketNum++;
     saveData(ticket);
-
-    // Show preview
     showTicketPreview(ticket);
 }
 
 function showTicketPreview(ticket) {
     let movHtml = ticket.movimientos.map(m =>
         `<div class="t-row"><span>${m.tipo}</span><span>${formatMoney(m.monto)}</span></div>
-         <div style="font-size:10px;color:#666;margin-bottom:4px;padding-left:4px;">${m.descripcion}</div>`
+         <div class="t-desc">${m.descripcion}</div>`
     ).join('');
 
     const html = `
         <div class="ticket-preview" id="ticketToPrint">
             <div class="t-header">
-                <div style="font-size:22px;font-weight:900;letter-spacing:3px;">DVELOP</div>
-                <div style="font-size:12px;font-weight:700;">Software Solutions</div>
+                <div style="font-size:26px;font-weight:900;letter-spacing:4px;">DVELOP</div>
+                <div style="font-size:13px;font-weight:900;">Software Solutions</div>
             </div>
             <div class="t-divider"></div>
             <div class="t-row"><span>Ticket N°:</span><span>${ticket.numero}</span></div>
             <div class="t-row"><span>Fecha:</span><span>${ticket.fecha} ${ticket.hora}</span></div>
             <div class="t-row"><span>Usuario:</span><span>${ticket.usuario}</span></div>
             <div class="t-divider"></div>
-            <div style="font-size:13px;font-weight:900;margin-bottom:6px;">Movimientos (${ticket.movimientos.length}):</div>
+            <div style="font-size:14px;font-weight:900;margin-bottom:6px;">Movimientos (${ticket.movimientos.length}):</div>
             ${movHtml}
             <div class="t-divider"></div>
             <div class="t-row t-total"><span>TOTAL</span><span>${formatMoney(ticket.total)}</span></div>
             <div class="t-divider"></div>
-            <div style="text-align:center;font-size:11px;margin-top:8px;font-weight:700;color:#666;">Gracias por su preferencia</div>
+            <div style="text-align:center;font-size:12px;margin-top:8px;font-weight:900;">Gracias por su preferencia</div>
         </div>
     `;
 
@@ -768,77 +905,70 @@ function showTicketPreview(ticket) {
 }
 
 function printTicket() {
-    const content = document.getElementById('ticketToPrint').innerHTML;
     const printArea = document.getElementById('printArea');
-    printArea.innerHTML = content;
     printArea.style.display = 'block';
-
     const lastTicket = tickets[tickets.length - 1];
 
-    const printWindow = window.open('', '_blank', 'width=350,height=600');
-    printWindow.document.write(`
-        <!DOCTYPE html>
-        <html><head><title>Ticket</title>
-        <style>
-            * { margin: 0; padding: 0; }
-            body {
-                font-family: 'Arial Black', 'Arial', 'Helvetica', sans-serif;
-                width: 72mm;
-                margin: 0 auto;
-                padding: 3mm;
-                font-size: 13px;
-                font-weight: 700;
-                color: #000;
-                -webkit-print-color-adjust: exact;
-            }
-            .t-header { text-align: center; margin-bottom: 8px; }
-            .t-header .brand { font-size: 22px; font-weight: 900; letter-spacing: 3px; }
-            .t-header .sub { font-size: 12px; font-weight: 700; }
-            .t-row {
-                display: flex;
-                justify-content: space-between;
-                margin: 3px 0;
-                font-size: 13px;
-                font-weight: 700;
-            }
-            .t-divider { border-top: 2px dashed #000; margin: 8px 0; }
-            .t-total { font-weight: 900; font-size: 16px; }
-            .t-desc { font-size: 11px; font-weight: 700; margin-bottom: 4px; padding-left: 4px; }
-            .t-section { font-size: 13px; font-weight: 900; margin-bottom: 6px; }
-            .t-footer { text-align: center; font-size: 11px; margin-top: 10px; font-weight: 700; }
-            @media print {
-                body { width: 72mm; margin: 0; padding: 2mm; }
-            }
-        </style></head><body>
-        <div class="t-header">
-            <div class="brand">DVELOP</div>
-            <div class="sub">Software Solutions</div>
-        </div>
-        <div class="t-divider"></div>
-        <div class="t-row"><span>Ticket N°:</span><span>${lastTicket.numero}</span></div>
-        <div class="t-row"><span>Fecha:</span><span>${lastTicket.fecha} ${lastTicket.hora}</span></div>
-        <div class="t-row"><span>Usuario:</span><span>${lastTicket.usuario}</span></div>
-        <div class="t-divider"></div>
-        <div class="t-section">Movimientos (${lastTicket.movimientos.length}):</div>
-    `);
+    const printWindow = window.open('', '_blank', 'width=400,height=700');
+    printWindow.document.write(`<!DOCTYPE html><html><head><title>Ticket</title>
+<style>
+    @page { size: 80mm auto; margin: 0; }
+    * { margin: 0; padding: 0; }
+    body {
+        font-family: 'Impact', 'Arial Black', 'Haettenschweiler', sans-serif;
+        width: 72mm;
+        margin: 0 auto;
+        padding: 4mm 3mm;
+        font-size: 14px;
+        font-weight: 900;
+        color: #000;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        letter-spacing: 0.3px;
+    }
+    .t-header { text-align: center; margin-bottom: 10px; }
+    .t-brand { font-size: 28px; font-weight: 900; letter-spacing: 5px; text-transform: uppercase; }
+    .t-sub { font-size: 14px; font-weight: 900; letter-spacing: 1px; }
+    .t-row {
+        display: flex;
+        justify-content: space-between;
+        margin: 4px 0;
+        font-size: 14px;
+        font-weight: 900;
+    }
+    .t-divider { border-top: 3px dashed #000; margin: 8px 0; }
+    .t-total { font-size: 20px; font-weight: 900; margin: 4px 0; }
+    .t-desc { font-size: 12px; font-weight: 900; margin-bottom: 5px; padding-left: 4px; }
+    .t-section { font-size: 15px; font-weight: 900; margin-bottom: 6px; text-decoration: underline; }
+    .t-footer { text-align: center; font-size: 12px; margin-top: 10px; font-weight: 900; }
+    @media print { body { width: 72mm; margin: 0; padding: 2mm; } }
+</style></head><body>
+    <div class="t-header">
+        <div class="t-brand">DVELOP</div>
+        <div class="t-sub">Software Solutions</div>
+    </div>
+    <div class="t-divider"></div>
+    <div class="t-row"><span>Ticket N°:</span><span>${lastTicket.numero}</span></div>
+    <div class="t-row"><span>Fecha:</span><span>${lastTicket.fecha} ${lastTicket.hora}</span></div>
+    <div class="t-row"><span>Usuario:</span><span>${lastTicket.usuario}</span></div>
+    <div class="t-divider"></div>
+    <div class="t-section">Movimientos (${lastTicket.movimientos.length}):</div>`);
 
     lastTicket.movimientos.forEach(m => {
         printWindow.document.write(`
-            <div class="t-row"><span>${m.tipo}</span><span>${formatMoney(m.monto)}</span></div>
-            <div class="t-desc">${m.descripcion}</div>
-        `);
+    <div class="t-row"><span>${m.tipo}</span><span>${formatMoney(m.monto)}</span></div>
+    <div class="t-desc">${m.descripcion}</div>`);
     });
 
     printWindow.document.write(`
-        <div class="t-divider"></div>
-        <div class="t-row t-total"><span>TOTAL</span><span>${formatMoney(lastTicket.total)}</span></div>
-        <div class="t-divider"></div>
-        <div class="t-footer">Gracias por su preferencia</div>
-        </body></html>
-    `);
+    <div class="t-divider"></div>
+    <div class="t-row t-total"><span>TOTAL</span><span>${formatMoney(lastTicket.total)}</span></div>
+    <div class="t-divider"></div>
+    <div class="t-footer">Gracias por su preferencia</div>
+</body></html>`);
 
     printWindow.document.close();
-    setTimeout(() => { printWindow.print(); }, 300);
+    setTimeout(() => { printWindow.print(); }, 400);
 
     printArea.style.display = 'none';
     closeModal('modalImprimir');
@@ -866,33 +996,21 @@ function renderDetalle() {
     const field = document.getElementById('filterField').value;
     const value = document.getElementById('filterValue').value.toLowerCase().trim();
 
-    // Flatten all movimientos from all tickets
     let allRows = [];
     tickets.forEach(t => {
         t.movimientos.forEach(m => {
             allRows.push({
-                ticket: t.numero,
-                fecha: t.fecha,
-                hora: t.hora,
-                usuario: t.usuario,
-                tipo: m.tipo,
-                descripcion: m.descripcion,
-                monto: m.monto,
-                validado: t.validado,
-                timestamp: t.timestamp
+                ticket: t.numero, fecha: t.fecha, hora: t.hora, usuario: t.usuario,
+                tipo: m.tipo, descripcion: m.descripcion, monto: m.monto,
+                validado: t.validado, timestamp: t.timestamp
             });
         });
     });
 
-    // Sort by most recent first
     allRows.sort((a, b) => b.timestamp - a.timestamp);
 
-    // Filter
     if (field && value) {
-        allRows = allRows.filter(r => {
-            const val = String(r[field]).toLowerCase();
-            return val.includes(value);
-        });
+        allRows = allRows.filter(r => String(r[field]).toLowerCase().includes(value));
     }
 
     detalleFiltered = allRows;
@@ -907,55 +1025,33 @@ function renderDetalle() {
         body.innerHTML = '<tr><td colspan="9" style="text-align:center;padding:30px;color:#aaa;">No hay registros</td></tr>';
     } else {
         body.innerHTML = pageRows.map(r => {
-            const montoClass = r.monto >= 0 ? 'monto-pos' : 'monto-neg';
+            const mc = r.monto >= 0 ? 'monto-pos' : 'monto-neg';
             return `<tr>
                 <td class="table-actions">
                     <button class="btn-del" onclick="eliminarTicket(${r.ticket})" title="Eliminar">&times;</button>
                     <button class="btn-view" onclick="verTicket(${r.ticket})" title="Ver detalle">&#128269;</button>
                 </td>
-                <td><strong>${r.ticket}</strong></td>
-                <td>${r.fecha}</td>
-                <td class="hora-link">${r.hora}</td>
-                <td>${r.usuario}</td>
-                <td>${r.tipo}</td>
-                <td>${r.descripcion}</td>
-                <td style="text-align:right" class="${montoClass}">${formatMoney(r.monto)}</td>
+                <td><strong>${r.ticket}</strong></td><td>${r.fecha}</td><td class="hora-link">${r.hora}</td>
+                <td>${r.usuario}</td><td>${r.tipo}</td><td>${r.descripcion}</td>
+                <td style="text-align:right" class="${mc}">${formatMoney(r.monto)}</td>
                 <td style="text-align:center">${r.validado ? '&#9989;' : '&#9744;'}</td>
             </tr>`;
         }).join('');
     }
 
-    // Summary totals from ALL filtered rows (not just current page)
     let sumEntradas = 0, sumSalidas = 0;
-    allRows.forEach(r => {
-        if (r.monto >= 0) sumEntradas += r.monto;
-        else sumSalidas += r.monto;
-    });
-    const sumTotal = sumEntradas + sumSalidas;
+    allRows.forEach(r => { if (r.monto >= 0) sumEntradas += r.monto; else sumSalidas += r.monto; });
 
     document.getElementById('detalleSummary').innerHTML = `
-        <div class="sum-card sum-entradas">
-            <div class="sum-label">Total Entradas</div>
-            <div class="sum-amount">${formatMoney(sumEntradas)}</div>
-        </div>
-        <div class="sum-card sum-salidas">
-            <div class="sum-label">Total Salidas</div>
-            <div class="sum-amount">${formatMoney(sumSalidas)}</div>
-        </div>
-        <div class="sum-card sum-total">
-            <div class="sum-label">Balance Total</div>
-            <div class="sum-amount">${formatMoney(sumTotal)}</div>
-        </div>
+        <div class="sum-card sum-entradas"><div class="sum-label">Total Entradas</div><div class="sum-amount">${formatMoney(sumEntradas)}</div></div>
+        <div class="sum-card sum-salidas"><div class="sum-label">Total Salidas</div><div class="sum-amount">${formatMoney(sumSalidas)}</div></div>
+        <div class="sum-card sum-total"><div class="sum-label">Balance Total</div><div class="sum-amount">${formatMoney(sumEntradas + sumSalidas)}</div></div>
     `;
 
-    // Pagination
     document.getElementById('pageInfo').textContent = `Pagina ${detallePage} de ${totalPages} (${allRows.length} registros)`;
-
     let btnHtml = '';
     if (detallePage > 1) btnHtml += `<button onclick="goPage(${detallePage - 1})">Ant</button>`;
-    const startPage = Math.max(1, detallePage - 2);
-    const endPage = Math.min(totalPages, detallePage + 2);
-    for (let i = startPage; i <= endPage; i++) {
+    for (let i = Math.max(1, detallePage - 2); i <= Math.min(totalPages, detallePage + 2); i++) {
         btnHtml += `<button class="${i === detallePage ? 'active' : ''}" onclick="goPage(${i})">${i}</button>`;
     }
     if (detallePage < totalPages) btnHtml += `<button onclick="goPage(${detallePage + 1})">Sig</button>`;
@@ -974,7 +1070,6 @@ function limpiarFiltro() {
 function verTicket(num) {
     const t = tickets.find(t => t.numero === num);
     if (!t) return;
-
     let movHtml = t.movimientos.map((m, i) => `
         <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #f0f0f0;">
             <div><strong>${i + 1}.</strong> ${m.tipo}<br><small style="color:#888;">${m.descripcion}</small></div>
@@ -1022,10 +1117,8 @@ function eliminarTicket(num) {
 function renderValidar() {
     const filter = document.getElementById('validarFilter').value;
     let filtered = [...tickets];
-
     if (filter === 'pendientes') filtered = filtered.filter(t => !t.validado);
     else if (filter === 'validados') filtered = filtered.filter(t => t.validado);
-
     filtered.sort((a, b) => b.timestamp - a.timestamp);
 
     const body = document.getElementById('validarBody');
@@ -1033,14 +1126,13 @@ function renderValidar() {
         body.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:30px;color:#aaa;">No hay tickets</td></tr>';
         return;
     }
-
     body.innerHTML = filtered.map(t => `
         <tr>
             <td><input type="checkbox" class="validate-checkbox" value="${t.numero}" ${t.validado ? 'checked disabled' : ''}></td>
             <td><strong>${t.numero}</strong></td>
             <td>${t.fecha} ${t.hora}</td>
             <td>${t.usuario}</td>
-            <td>${t.movimientos.length} movimiento${t.movimientos.length > 1 ? 's' : ''}</td>
+            <td>${t.movimientos.length} mov.</td>
             <td style="text-align:right;font-weight:700;font-family:monospace;${t.total >= 0 ? 'color:#2e7d32' : 'color:#c62828'}">${formatMoney(t.total)}</td>
             <td style="text-align:center">${t.validado ? '<span style="color:#2e7d32;font-weight:700;">&#9989; Validado</span>' : '<span style="color:#e65100;">Pendiente</span>'}</td>
         </tr>
@@ -1071,7 +1163,6 @@ function validarSeleccionados() {
 // ========== SALDO ==========
 function renderSaldo() {
     let totalEntradas = 0, totalSalidas = 0, totalTickets = tickets.length;
-
     tickets.forEach(t => {
         t.movimientos.forEach(m => {
             if (m.monto >= 0) totalEntradas += m.monto;
@@ -1079,43 +1170,27 @@ function renderSaldo() {
         });
     });
 
-    const balance = totalEntradas + totalSalidas;
-
     document.getElementById('saldoCards').innerHTML = `
-        <div class="saldo-card entradas">
-            <div class="label">Total Entradas</div>
-            <div class="amount">${formatMoney(totalEntradas)}</div>
-        </div>
-        <div class="saldo-card salidas">
-            <div class="label">Total Salidas</div>
-            <div class="amount">${formatMoney(totalSalidas)}</div>
-        </div>
-        <div class="saldo-card total">
-            <div class="label">Balance</div>
-            <div class="amount">${formatMoney(balance)}</div>
-        </div>
-        <div class="saldo-card tickets">
-            <div class="label">Total Tickets</div>
-            <div class="amount">${totalTickets}</div>
-        </div>
+        <div class="saldo-card entradas"><div class="label">Total Entradas</div><div class="amount">${formatMoney(totalEntradas)}</div></div>
+        <div class="saldo-card salidas"><div class="label">Total Salidas</div><div class="amount">${formatMoney(totalSalidas)}</div></div>
+        <div class="saldo-card total"><div class="label">Balance</div><div class="amount">${formatMoney(totalEntradas + totalSalidas)}</div></div>
+        <div class="saldo-card tickets"><div class="label">Total Tickets</div><div class="amount">${totalTickets}</div></div>
     `;
 
-    // Per-user breakdown
     const userStats = {};
     USUARIOS.forEach(u => userStats[u] = { entradas: 0, salidas: 0, tickets: new Set() });
-
     tickets.forEach(t => {
-        if (userStats[t.usuario]) {
-            userStats[t.usuario].tickets.add(t.numero);
-            t.movimientos.forEach(m => {
-                if (m.monto >= 0) userStats[t.usuario].entradas += m.monto;
-                else userStats[t.usuario].salidas += m.monto;
-            });
-        }
+        if (!userStats[t.usuario]) userStats[t.usuario] = { entradas: 0, salidas: 0, tickets: new Set() };
+        userStats[t.usuario].tickets.add(t.numero);
+        t.movimientos.forEach(m => {
+            if (m.monto >= 0) userStats[t.usuario].entradas += m.monto;
+            else userStats[t.usuario].salidas += m.monto;
+        });
     });
 
-    document.getElementById('saldoUserBody').innerHTML = USUARIOS.map(u => {
-        const s = userStats[u];
+    const allUsers = [...new Set([...USUARIOS, ...Object.keys(userStats)])];
+    document.getElementById('saldoUserBody').innerHTML = allUsers.map(u => {
+        const s = userStats[u] || { entradas: 0, salidas: 0, tickets: new Set() };
         const bal = s.entradas + s.salidas;
         return `<tr>
             <td><strong>${u}</strong></td>
@@ -1132,27 +1207,12 @@ function exportarExcel() {
     let allRows = [];
     tickets.forEach(t => {
         t.movimientos.forEach(m => {
-            allRows.push({
-                Ticket: t.numero,
-                Fecha: t.fecha,
-                Hora: t.hora,
-                Usuario: t.usuario,
-                Tipo: m.tipo,
-                Descripcion: m.descripcion,
-                Monto: m.monto,
-                Validado: t.validado ? 'Si' : 'No'
-            });
+            allRows.push({ Ticket: t.numero, Fecha: t.fecha, Hora: t.hora, Usuario: t.usuario, Tipo: m.tipo, Descripcion: m.descripcion, Monto: m.monto, Validado: t.validado ? 'Si' : 'No' });
         });
     });
-
     if (allRows.length === 0) return showToast('No hay datos para exportar', 'error');
-
-    let csv = '\uFEFF'; // BOM for Excel UTF-8
-    csv += Object.keys(allRows[0]).join(',') + '\n';
-    allRows.forEach(r => {
-        csv += Object.values(r).map(v => `"${v}"`).join(',') + '\n';
-    });
-
+    let csv = '\uFEFF' + Object.keys(allRows[0]).join(',') + '\n';
+    allRows.forEach(r => { csv += Object.values(r).map(v => `"${v}"`).join(',') + '\n'; });
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
     const link = document.createElement('a');
     link.href = URL.createObjectURL(blob);
@@ -1174,9 +1234,7 @@ function saveLocal() {
 
 function saveData(newTicket = null) {
     saveLocal();
-    if (newTicket) {
-        syncToCloud(newTicket);
-    }
+    if (newTicket) syncToCloud(newTicket);
 }
 
 function showToast(msg, type) {
@@ -1189,12 +1247,10 @@ function showToast(msg, type) {
 function openModal(id) { document.getElementById(id).classList.add('active'); }
 function closeModal(id) { document.getElementById(id).classList.remove('active'); }
 
-// Close modals on overlay click
 document.querySelectorAll('.modal-overlay').forEach(m => {
     m.addEventListener('click', (e) => { if (e.target === m) m.classList.remove('active'); });
 });
 
-// Keyboard shortcut: Enter to add movement
 document.getElementById('ticketMonto').addEventListener('keydown', (e) => {
     if (e.key === 'Enter') agregarMovimiento();
 });
