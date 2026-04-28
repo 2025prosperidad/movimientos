@@ -180,12 +180,13 @@
         .modal .close-modal:hover { color: #333; }
 
         /* Print ticket preview */
-        .ticket-preview { font-family: 'Impact', 'Arial Black', 'Arial', sans-serif; max-width: 300px; margin: 0 auto; padding: 20px; border: 2px dashed #999; background: #fafafa; }
-        .ticket-preview .t-header { text-align: center; margin-bottom: 12px; }
-        .ticket-preview .t-row { display: flex; justify-content: space-between; font-size: 14px; font-weight: 900; margin: 4px 0; }
-        .ticket-preview .t-divider { border-top: 3px dashed #000; margin: 8px 0; }
-        .ticket-preview .t-total { font-weight: 900; font-size: 18px; }
-        .ticket-preview .t-desc { font-size: 12px; margin: 4px 0; font-weight: 700; padding-left: 4px; }
+        .ticket-preview { font-family: 'Consolas', 'Courier New', monospace; max-width: 300px; margin: 0 auto; padding: 20px; border: 2px solid #ccc; background: #fff; }
+        .ticket-preview .t-field { margin: 6px 0; font-size: 14px; font-weight: 700; }
+        .ticket-preview .t-field .t-label { font-weight: 900; }
+        .ticket-preview .t-sep { border-top: 2px dashed #000; margin: 10px 0; }
+        .ticket-preview .t-mov { display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; margin: 4px 0; }
+        .ticket-preview .t-mov-desc { font-size: 12px; font-weight: 600; padding-left: 8px; color: #444; margin-bottom: 4px; }
+        .ticket-preview .t-total-row { display: flex; justify-content: space-between; font-size: 18px; font-weight: 900; margin: 6px 0; }
 
         /* Toast */
         .toast { position: fixed; bottom: 24px; right: 24px; background: #333; color: #fff; padding: 14px 24px; border-radius: 10px; font-size: 14px; z-index: 300; transform: translateY(100px); opacity: 0; transition: all .3s; }
@@ -200,7 +201,7 @@
         @media print {
             body * { visibility: hidden; }
             #printArea, #printArea * { visibility: visible; }
-            #printArea { position: absolute; left: 0; top: 0; width: 80mm; font-family: 'Impact', 'Arial Black', sans-serif; font-size: 14px; font-weight: 900; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            #printArea { position: absolute; left: 0; top: 0; width: 80mm; font-family: 'Consolas', 'Courier New', monospace; font-size: 16px; font-weight: 900; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
         }
     </style>
 </head>
@@ -876,27 +877,19 @@ function imprimirTicket() {
 
 function showTicketPreview(ticket) {
     let movHtml = ticket.movimientos.map(m =>
-        `<div class="t-row"><span>${m.tipo}</span><span>${formatMoney(m.monto)}</span></div>
-         <div class="t-desc">${m.descripcion}</div>`
+        `<div class="t-mov"><span>${m.tipo}</span><span>${formatMoney(m.monto)}</span></div>
+         <div class="t-mov-desc">${m.descripcion}</div>`
     ).join('');
 
     const html = `
         <div class="ticket-preview" id="ticketToPrint">
-            <div class="t-header">
-                <div style="font-size:26px;font-weight:900;letter-spacing:4px;">DVELOP</div>
-                <div style="font-size:13px;font-weight:900;">Software Solutions</div>
-            </div>
-            <div class="t-divider"></div>
-            <div class="t-row"><span>Ticket N°:</span><span>${ticket.numero}</span></div>
-            <div class="t-row"><span>Fecha:</span><span>${ticket.fecha} ${ticket.hora}</span></div>
-            <div class="t-row"><span>Usuario:</span><span>${ticket.usuario}</span></div>
-            <div class="t-divider"></div>
-            <div style="font-size:14px;font-weight:900;margin-bottom:6px;">Movimientos (${ticket.movimientos.length}):</div>
+            <div class="t-field"><span class="t-label">Ticket N°:</span> ${ticket.numero}</div>
+            <div class="t-field"><span class="t-label">Fecha:</span> ${ticket.fecha}  ${ticket.hora}</div>
+            <div class="t-field"><span class="t-label">Usuario:</span> ${ticket.usuario}</div>
+            <div class="t-sep"></div>
             ${movHtml}
-            <div class="t-divider"></div>
-            <div class="t-row t-total"><span>TOTAL</span><span>${formatMoney(ticket.total)}</span></div>
-            <div class="t-divider"></div>
-            <div style="text-align:center;font-size:12px;margin-top:8px;font-weight:900;">Gracias por su preferencia</div>
+            <div class="t-sep"></div>
+            <div class="t-total-row"><span>Total</span><span>${formatMoney(ticket.total)}</span></div>
         </div>
     `;
 
@@ -915,56 +908,38 @@ function printTicket() {
     @page { size: 80mm auto; margin: 0; }
     * { margin: 0; padding: 0; }
     body {
-        font-family: 'Impact', 'Arial Black', 'Haettenschweiler', sans-serif;
+        font-family: 'Consolas', 'Courier New', 'Lucida Console', monospace;
         width: 72mm;
         margin: 0 auto;
-        padding: 4mm 3mm;
-        font-size: 14px;
+        padding: 5mm 3mm;
+        font-size: 16px;
         font-weight: 900;
         color: #000;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
-        letter-spacing: 0.3px;
     }
-    .t-header { text-align: center; margin-bottom: 10px; }
-    .t-brand { font-size: 28px; font-weight: 900; letter-spacing: 5px; text-transform: uppercase; }
-    .t-sub { font-size: 14px; font-weight: 900; letter-spacing: 1px; }
-    .t-row {
-        display: flex;
-        justify-content: space-between;
-        margin: 4px 0;
-        font-size: 14px;
-        font-weight: 900;
-    }
-    .t-divider { border-top: 3px dashed #000; margin: 8px 0; }
-    .t-total { font-size: 20px; font-weight: 900; margin: 4px 0; }
-    .t-desc { font-size: 12px; font-weight: 900; margin-bottom: 5px; padding-left: 4px; }
-    .t-section { font-size: 15px; font-weight: 900; margin-bottom: 6px; text-decoration: underline; }
-    .t-footer { text-align: center; font-size: 12px; margin-top: 10px; font-weight: 900; }
-    @media print { body { width: 72mm; margin: 0; padding: 2mm; } }
+    .field { margin: 5px 0; font-size: 16px; font-weight: 900; }
+    .field .lbl { font-weight: 900; }
+    .sep { border-top: 2px dashed #000; margin: 10px 0; }
+    .mov { display: flex; justify-content: space-between; margin: 5px 0; font-size: 15px; font-weight: 900; }
+    .mov-desc { font-size: 13px; font-weight: 700; padding-left: 6px; margin-bottom: 5px; }
+    .total-row { display: flex; justify-content: space-between; font-size: 20px; font-weight: 900; margin: 6px 0; }
+    @media print { body { width: 72mm; margin: 0; padding: 3mm; } }
 </style></head><body>
-    <div class="t-header">
-        <div class="t-brand">DVELOP</div>
-        <div class="t-sub">Software Solutions</div>
-    </div>
-    <div class="t-divider"></div>
-    <div class="t-row"><span>Ticket N°:</span><span>${lastTicket.numero}</span></div>
-    <div class="t-row"><span>Fecha:</span><span>${lastTicket.fecha} ${lastTicket.hora}</span></div>
-    <div class="t-row"><span>Usuario:</span><span>${lastTicket.usuario}</span></div>
-    <div class="t-divider"></div>
-    <div class="t-section">Movimientos (${lastTicket.movimientos.length}):</div>`);
+    <div class="field"><span class="lbl">Ticket N°:</span> ${lastTicket.numero}</div>
+    <div class="field"><span class="lbl">Fecha:</span> ${lastTicket.fecha}  ${lastTicket.hora}</div>
+    <div class="field"><span class="lbl">Usuario:</span> ${lastTicket.usuario}</div>
+    <div class="sep"></div>`);
 
     lastTicket.movimientos.forEach(m => {
         printWindow.document.write(`
-    <div class="t-row"><span>${m.tipo}</span><span>${formatMoney(m.monto)}</span></div>
-    <div class="t-desc">${m.descripcion}</div>`);
+    <div class="mov"><span>${m.tipo}</span><span>${formatMoney(m.monto)}</span></div>
+    <div class="mov-desc">${m.descripcion}</div>`);
     });
 
     printWindow.document.write(`
-    <div class="t-divider"></div>
-    <div class="t-row t-total"><span>TOTAL</span><span>${formatMoney(lastTicket.total)}</span></div>
-    <div class="t-divider"></div>
-    <div class="t-footer">Gracias por su preferencia</div>
+    <div class="sep"></div>
+    <div class="total-row"><span>Total</span><span>${formatMoney(lastTicket.total)}</span></div>
 </body></html>`);
 
     printWindow.document.close();
